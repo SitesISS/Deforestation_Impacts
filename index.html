@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deforestation Quiz</title>
+<meta name="description" content="IGCSE Environmental Management 0680: a 26-question quiz on the causes and impacts of deforestation and sustainable forest management, with back-up questions.">
+<style>
+:root{
+  --bg:#f4f7f7; --surface:#fff; --sunk:#eef3f3; --ink:#14262b; --muted:#56696e; --line:#d2dedc;
+  --accent:#1c6676; --accent-ink:#fff; --accent-soft:#e1eff2;
+  --good:#1f7449; --good-bg:#e5f4ea; --bad:#b1372e; --bad-bg:#fbebe9; --hint:#9a5b00; --hint-bg:#fdf3e1;
+  --heat:#d9482b; --cool:#2b6fb8; --brick:#b5654a; --block:#b9b4a9; --fillc:#f2c94c; --glass:#9cc7e6; --soil:#e2d3bd; --house:#c9d7db;
+  --font:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e191c; --surface:#152428; --sunk:#1b2e33; --ink:#e2eceb; --muted:#9bb0b2; --line:#2a3e42;
+  --accent:#5fb7c9; --accent-ink:#0e191c; --accent-soft:#1d3a41;
+  --good:#72d09d; --good-bg:#16352a; --bad:#f08d81; --bad-bg:#3a1f1c; --hint:#f0b45c; --hint-bg:#3a2c14;
+  --heat:#ff7a5c; --cool:#6cb0f0; --brick:#a35a43; --block:#6f6b63; --fillc:#c9a43a; --glass:#4f88b0; --soil:#4a3f31; --house:#3a4d52; } }
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.55}
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px;display:flex;flex-direction:column;gap:16px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font-size:clamp(26px,5vw,34px);margin:4px 0 0;line-height:1.15} h2{font-size:22px;margin:0} h3{font-size:17px;margin:0} h4{margin:0 0 4px;font-size:15px}
+.sub{color:var(--muted);margin:6px 0 0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.progress{display:flex;flex-direction:column;gap:6px}
+.pbar{height:8px;border-radius:4px;background:var(--sunk);border:1px solid var(--line);overflow:hidden} .pbar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+#progtxt{font-size:13px;color:var(--muted);font-family:var(--mono)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{font:inherit;font-size:13.5px;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 5px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chips button .n{min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;background:var(--sunk);font-size:12px;font-weight:700;padding:0 5px}
+.chips button.done .n{background:var(--good-bg);color:var(--good)}
+.chips button[aria-current]{border-color:var(--accent);background:var(--accent);color:var(--accent-ink)} .chips button[aria-current] .n{background:var(--accent-ink);color:var(--accent)}
+.chips button:disabled{opacity:.45;cursor:not-allowed}
+.notes{display:flex;flex-direction:column;gap:12px} .notes p{margin:0}
+ul.pts{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.bl{display:grid;grid-template-columns:1fr 1fr;gap:10px} @media(max-width:560px){.bl{grid-template-columns:1fr}}
+.bl>div{border-radius:8px;padding:10px 12px;font-size:15px} .bl p{margin:0}
+.ben{background:var(--good-bg)} .ben h4{color:var(--good)} .lim{background:var(--bad-bg)} .lim h4{color:var(--bad)}
+.examtip{background:var(--hint-bg);border-radius:8px;padding:10px 14px;font-size:15px} .examtip b{color:var(--hint)}
+.fig{margin:0;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sunk)}
+.fig svg{width:100%;height:auto;display:block}
+figcaption{font-size:14px;color:var(--muted);text-align:center}
+.lbl{fill:var(--ink);font-family:var(--font);font-size:17px} .lbl.b{font-weight:700} .cap{fill:var(--muted);font-family:var(--mono);font-size:13px}
+@media(max-width:600px){ .fig svg .lbl{font-size:27px} .fig svg .cap{font-size:21px} }
+.brick{fill:var(--brick)} .block{fill:var(--block)} .fill{fill:var(--fillc)} .gapc{fill:var(--surface)} .glass{fill:var(--glass)} .air{fill:var(--surface);stroke:var(--line)}
+.soil{fill:var(--soil)} .house{fill:var(--house);stroke:var(--ink);stroke-width:2} .pumpbox{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.pipe{fill:none;stroke-width:6} .pipe.cold{stroke:var(--cool)} .pipe.warm{stroke:var(--heat)}
+.heat line,.heat path{fill:none;stroke:var(--heat);stroke-linecap:round;stroke-linejoin:round} .heat.thin line,.heat.thin path{stroke-width:3} .heat.thick line,.heat.thick path{stroke-width:7}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;justify-content:center}
+.chain>i{font-style:normal;align-self:center;color:var(--muted);font-size:20px;font-weight:700} .chain>i::before{content:"→"}
+.part{flex:1 1 120px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;text-align:center}
+.part span{color:var(--muted);font-size:13.5px}
+@media(max-width:700px){ .chain{flex-direction:column} .chain .part{flex:none} .chain>i::before{content:"↓"} }
+.routes{display:flex;flex-direction:column;gap:12px} .route{border-left:5px solid var(--line);padding-left:10px} .route.blue{border-color:var(--cool)} .route.green{border-color:var(--good)}
+.tblwrap{overflow-x:auto} table.st{border-collapse:collapse;width:100%;font-size:14.5px;color:var(--ink)}
+table.st th,table.st td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top} table.st thead th{color:var(--muted);font-size:13px}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.stage.backup{background:var(--hint-bg);color:var(--hint)} .stage.retry{background:var(--bad-bg);color:var(--bad)}
+.trail{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted)} .trail b{font-weight:600;padding:2px 8px;border-radius:6px;background:var(--sunk)} .trail b.on{background:var(--accent);color:var(--accent-ink)} .trail b.done{background:var(--good-bg);color:var(--good)} .trail i{font-style:normal}
+.stem{margin:0;font-weight:600;font-size:18px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--accent)} .opt:disabled{cursor:default}
+.opt .k{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:1.5px solid var(--line);font-weight:700;font-size:14px}
+.opt.right{border-color:var(--good);background:var(--good-bg)} .opt.wrong{border-color:var(--bad);background:var(--bad-bg)} .opt.dim{opacity:.55}
+.opt .mark{font-size:12px;font-weight:700;color:var(--muted)}
+.log{display:flex;flex-direction:column;gap:8px} .log:empty{display:none}
+.msg{border-radius:8px;padding:10px 14px;font-size:15.5px} .msg h3{font-size:15.5px;margin:0 0 2px} .msg p{margin:0}
+.msg.good{background:var(--good-bg)} .msg.good h3{color:var(--good)} .msg.bad{background:var(--bad-bg)} .msg.bad h3{color:var(--bad)} .msg.hint{background:var(--hint-bg)} .msg.hint h3{color:var(--hint)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center} .actions:empty{display:none}
+.btn{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--accent);color:var(--accent-ink);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn:focus-visible,.opt:focus-visible,.chips button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.big{font-size:44px;font-weight:800;line-height:1} .big small{font-size:18px;font-weight:600;color:var(--muted)}
+ul.weak,ol.keys{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px}
+.note{font-size:13.5px;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+
+.areatag{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.kind{font-size:13px;color:var(--muted)}
+.tf{flex-direction:row;flex-wrap:wrap} .tf .opt{flex:1 1 140px;grid-template-columns:minmax(0,1fr) auto}
+.gaptext{margin:0;line-height:2.4}
+select{font:inherit;font-size:16px;padding:4px 8px;border:1.5px solid var(--accent);border-radius:8px;background:var(--accent-soft);color:var(--ink);max-width:100%}
+select.right{border-color:var(--good);background:var(--good-bg)} select.wrong{border-color:var(--bad);background:var(--bad-bg)}
+select:disabled{opacity:1}
+.fix{font-size:13px;font-weight:700;color:var(--good);margin-left:4px}
+table.match{border-collapse:collapse;width:100%} table.match td{border-bottom:1px solid var(--line);padding:8px 6px;vertical-align:middle} table.match td:first-child{width:58%}
+@media(max-width:560px){ table.match td{display:block;width:100%!important;border:0;padding:3px 0} table.match tr{display:block;border-bottom:1px solid var(--line);padding:8px 0} }
+.areas{display:flex;flex-direction:column;gap:8px}
+.arow{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(70px,1fr) 52px 120px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.abar{height:12px;border-radius:6px;background:var(--sunk);border:1px solid var(--line);overflow:hidden} .abar i{display:block;height:100%}
+.arow.secure .abar i{background:var(--good)} .arow.review .abar i{background:var(--hint)} .arow.redo .abar i{background:var(--bad)}
+.ascore{font-family:var(--mono);font-size:14px;text-align:right}
+.lvl{font-size:12.5px;font-weight:700;padding:3px 8px;border-radius:999px;justify-self:start} .lvl.secure{background:var(--good-bg);color:var(--good)} .lvl.review{background:var(--hint-bg);color:var(--hint)} .lvl.redo{background:var(--bad-bg);color:var(--bad)}
+@media(max-width:560px){ .arow{grid-template-columns:minmax(0,1fr) 52px} .arow .abar{grid-column:1/-1;grid-row:2} .arow .lvl{grid-column:1/-1} }
+.rev{display:flex;flex-direction:column;gap:8px;margin:0;padding-left:22px} .rev li span{display:block;font-size:14.5px;color:var(--muted)}
+.namerow{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.namerow input{font:inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);flex:1 1 220px;max-width:360px;min-width:0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">IGCSE Environmental Management 0680 · 5.2.1–5.2.4</div>
+    <h1>Deforestation: test yourself</h1>
+    <p class="sub">26 questions on causes, impacts and sustainable management. Get one wrong and you'll get two back-up questions, then a second try.</p>
+  </header>
+  <section class="card" id="intro">
+    <div class="namerow"><label for="name"><b>Your name</b></label><input id="name" type="text" autocomplete="name" placeholder="Type your name"></div>
+  </section>
+  <div class="progress"><div class="pbar"><i id="prog"></i></div><span id="progtxt"></span></div>
+  <main id="main" style="display:flex;flex-direction:column;gap:16px"></main>
+</div>
+<script>
+/* ===== Deforestation quiz content (IGCSE 0680, 5.2.1–5.2.4) =====
+   mcq: correct option first (shuffled on screen); w = feedback for wrong options by index.
+   tf: a = true/false.  gap: {0} {1}… in text, each gap's options with the correct one first.
+   match: items [prompt, correct label]; opts = labels offered.  order: items listed in the CORRECT order.
+   b: two back-up questions (mcq or tf). */
+const AREAS = {
+  causes:  { name: "Causes of deforestation", lo: "5.2.1" },
+  impacts: { name: "Impacts of deforestation", lo: "5.2.2" },
+  manage:  { name: "Sustainable management of forests", lo: "5.2.3–5.2.4" }
+};
+const M = (q, o, x, extra) => Object.assign({ t: "mcq", q, o, a: 0, x }, extra || {});
+const T = (q, a, x) => ({ t: "tf", q, a, x });
+
+const QUIZ = [
+/* ---------- CAUSES ---------- */
+{ area: "causes", t: "mcq", q: "Why is logging often described as the first step in deforestation?",
+  o: ["Logging roads open the forest up to farmers and miners", "Loggers always plant their own crops after cutting down the trees", "Logging is the only cause of deforestation", "Loggers set fire to the forest after cutting"],
+  w: { 1: "Loggers cut trees for wood; they don't farm the land themselves.", 2: "There are six causes in the syllabus. Logging is just often the first.", 3: "Burning is linked to slash-and-burn farming, not logging." },
+  x: "Roads built for logging let farmers, miners and settlers reach forest that was once remote, so more clearing follows.",
+  b: [M("What do loggers build to reach and remove trees?", ["Roads and tracks", "Dams and reservoirs", "Open-pit mines", "Oil palm plantations"], "Logging roads let machines and trucks into the forest."),
+      T("Once a road reaches a remote forest, it becomes easier for other people to clear it.", true, "True. Roads make remote forest accessible to farmers, miners and settlers.")] },
+
+{ area: "causes", t: "gap", q: "Complete the description of slash-and-burn farming.",
+  text: "Trees are cut down and {0}. The ash makes the soil {1} for a short time, but the {2} quickly run out. Farmers then move on and clear {3} forest.",
+  gaps: [["burned", "planted", "sold"], ["fertile", "frozen", "salty"], ["nutrients", "roots", "roads"], ["new", "the same", "no"]],
+  x: "Burning releases nutrients into the soil, but they soon run out, so farmers move on and clear new forest.",
+  b: [M("What type of farming is slash-and-burn usually part of?", ["Subsistence farming", "Commercial cattle ranching", "Industrial palm oil farming", "Large-scale soya farming"], "Families clear small areas to grow food for themselves."),
+      T("Slash-and-burn is sustainable at a small scale but becomes destructive when populations grow.", true, "True. With few people, forest has time to regrow; with many, it doesn't.")] },
+
+{ area: "causes", t: "mcq", q: "Why does commercial farming cause more deforestation than subsistence farming?",
+  o: ["Huge areas are cleared and kept clear permanently", "Commercial farmers only ever clear small patches of land", "Commercial farms let the forest grow back every few years", "Commercial farming does not use any machinery"],
+  w: { 1: "Commercial farms are large-scale. Small patches describe subsistence farming.", 2: "Commercial land is kept clear permanently; it isn't left to regrow.", 3: "Large machinery is used, and it destroys vegetation." },
+  x: "Commercial farms clear very large areas for crops like palm oil and soya, and keep the land clear permanently, using heavy machinery.",
+  b: [M("Which crop is grown on large commercial plantations that replace rainforest?", ["Palm oil", "Cassava for one family", "Wild fruit", "Forest mushrooms"], "Palm oil, soya, sugar cane and coffee are grown commercially."),
+      T("Commercial agriculture is one of the main causes of global deforestation today.", true, "True. Cattle ranching and crops such as soya and palm oil clear vast areas.")] },
+
+{ area: "causes", t: "match", q: "Match each situation to its cause of deforestation.",
+  opts: ["Logging", "Commercial farming", "Roads and settlements", "Mineral extraction", "HEP station"],
+  items: [["Trees are cut for furniture, paper and construction.", "Logging"], ["Forest is cleared for a soya plantation.", "Commercial farming"], ["A highway is built and villages grow along it.", "Roads and settlements"], ["An open-pit gold mine is dug.", "Mineral extraction"], ["A dam floods a forested valley.", "HEP station"]],
+  x: "Timber → logging · soya → commercial farming · highway and villages → roads and settlements · gold mine → mineral extraction · dam → HEP station.",
+  b: [M("Bauxite, copper and gold are removed from forest land by…", ["mining", "logging", "subsistence farming", "cattle ranching"], "These are minerals, extracted by mining."),
+      M("A reservoir that floods a forest is built for…", ["hydro-electric power", "cattle ranching", "logging", "mining camps"], "Dams for HEP create reservoirs that drown forests.")] },
+
+{ area: "causes", t: "tf", q: "Hydro-electric power is renewable, so building an HEP station never causes deforestation.", a: false,
+  x: "False. Dams flood large areas of forest, and land is cleared for roads, workers' camps and power lines.",
+  b: [M("What happens to the forest in the valley behind a new dam?", ["It is flooded by the reservoir", "It grows faster", "It is protected", "It turns into desert"], "The reservoir submerges the forest."),
+      T("Building a dam also needs land cleared for roads and power lines.", true, "True. Construction clears more forest than just the reservoir.")] },
+
+{ area: "causes", t: "mcq", q: "Which of these is NOT a way that HEP stations cause deforestation?",
+  o: ["The turbines burn wood to produce electricity", "Reservoirs flood forests and valleys", "Land is cleared for new power lines, roads and workers' camps", "Changed river flow damages forest downstream"],
+  w: { 1: "This is a real impact: reservoirs submerge huge areas of forest.", 2: "This is a real impact: construction needs roads and power lines.", 3: "This is a real impact: altered water flow can harm forest downstream." },
+  x: "HEP turbines are turned by moving water. Nothing is burned. The other three are all real ways HEP causes forest loss.",
+  b: [M("What turns the turbines in an HEP station?", ["Moving water", "Burning wood", "Burning coal", "Wind"], "Water flowing from the reservoir turns the turbines."),
+      T("Altered water flow below a dam can damage forests downstream.", true, "True. Changing the river's flow affects the forest along it.")] },
+
+{ area: "causes", t: "mcq", q: "How can climate change destroy forest even when nobody cuts down any trees?",
+  o: ["More wildfires, droughts, storms and pests", "Higher temperatures make all trees grow faster", "More carbon dioxide stops trees from photosynthesising", "Colder winters freeze tropical forests"],
+  w: { 1: "Extra heat stresses trees and increases fire risk; it doesn't simply make them grow faster.", 2: "Trees use CO₂ for photosynthesis. The damage comes from heat, drought, fire and storms.", 3: "Climate change brings rising temperatures, not colder winters." },
+  x: "Rising temperatures raise wildfire risk, droughts weaken trees, storms knock them over, and pests and diseases spread faster.",
+  b: [M("Rising temperatures increase the risk of…", ["wildfires", "snowfall", "flooding by ice", "frost damage"], "Hot, dry conditions make fires more likely."),
+      T("Pests and diseases can spread more quickly in warmer conditions.", true, "True. Warmth helps many pests and diseases survive and spread.")] },
+
+{ area: "causes", t: "order", q: "Road building can trigger a chain reaction. Put these events in order.",
+  items: ["A road is built through the forest", "Loggers reach the remote forest", "Farmers clear the logged land", "Settlements grow along the road"],
+  x: "The road comes first, then logging, then farmers clear the land, and towns grow as more people arrive.",
+  b: [M("Why do settlements often grow along new roads?", ["Roads make it easier for people to reach and trade", "Roads stop all farming", "Roads plant new trees", "Roads make the land infertile"], "Access and trade attract people, so towns grow."),
+      T("Growing towns increase demand for wood, food and land.", true, "True. Urbanisation increases pressure on nearby forest.")] },
+
+{ area: "causes", t: "mcq", q: "Why can mining damage forest far beyond the edge of the mine?",
+  o: ["Toxic waste and pollution spread, and camps and roads clear more forest", "Miners always plant large fields of crops in a wide ring around the mine", "Mines make the climate much colder nearby", "Mines absorb all the rainfall in the region"],
+  w: { 1: "Miners don't usually farm the surrounding land.", 2: "Mines don't change the regional temperature like that.", 3: "Mines don't absorb rainfall." },
+  x: "Pollution and toxic waste spread into soils and rivers, and mining camps and access roads clear further forest.",
+  b: [M("Open-pit mines…", ["destroy large areas of land", "only affect underground rock", "improve forest soil", "protect wildlife"], "Everything above the mineral is removed."),
+      T("Mining changes forest landscapes permanently.", true, "True. Once dug, the land rarely returns to forest.")] },
+
+{ area: "causes", t: "gap", q: "Complete the sentences about the six causes of deforestation.",
+  text: "Trees are cut for furniture and paper by {0}. Families clear small plots to feed themselves by {1} farming. Large plantations of palm oil and soya are {2} farming. Rising temperatures and droughts are linked to {3}.",
+  gaps: [["logging", "mining", "ranching"], ["subsistence", "commercial", "industrial"], ["commercial", "subsistence", "small-scale"], ["climate change", "road building", "HEP stations"]],
+  x: "Logging (timber), subsistence farming (food for the family), commercial farming (plantations for sale) and climate change (heat, drought, fire).",
+  b: [M("Farming to grow food for your own family is called…", ["subsistence farming", "commercial farming", "cattle ranching", "plantation farming"], "Subsistence = for your own needs."),
+      M("Farming to grow crops to sell, often for export, is called…", ["commercial farming", "subsistence farming", "slash-and-burn", "shifting cultivation"], "Commercial = for sale and profit.")] },
+
+/* ---------- IMPACTS ---------- */
+{ area: "impacts", t: "match", q: "Match each description to the impact of deforestation.",
+  opts: ["Habitat loss", "Soil erosion", "Global warming", "Changes to rainfall", "Genetic depletion"],
+  items: [["Animals lose their shelter, food and nesting sites.", "Habitat loss"], ["Rain washes the topsoil away.", "Soil erosion"], ["Carbon dioxide is released when trees are burned.", "Global warming"], ["Less transpiration means fewer clouds form.", "Changes to rainfall"], ["Species with unique genes are lost for ever.", "Genetic depletion"]],
+  x: "Shelter lost → habitat loss · topsoil washed away → soil erosion · CO₂ released → global warming · fewer clouds → rainfall changes · unique genes lost → genetic depletion.",
+  b: [M("Which impact is the main cause of species extinction worldwide?", ["Habitat loss", "Changes to rainfall", "Silting", "Desertification"], "Losing their homes is the biggest threat to species."),
+      M("Trees release water vapour from their leaves by…", ["transpiration", "photosynthesis", "silting", "erosion"], "Transpiration puts water vapour into the air.")] },
+
+{ area: "impacts", t: "mcq", q: "Why are specialist species most at risk when their forest habitat is cleared?",
+  o: ["They depend on particular foods or conditions and cannot adapt", "They can easily move to almost any other type of habitat nearby", "They are always the largest animals in the forest", "They only live in rivers, not in the forest itself"],
+  w: { 1: "That describes generalist species. Specialists can't easily move or adapt.", 2: "Specialists can be any size. The point is that they need particular conditions.", 3: "Specialist species can live in any part of a forest." },
+  x: "Specialists rely on particular foods, nesting sites or conditions. When these go, they cannot adapt, so they become endangered.",
+  b: [M("A species that can only eat one kind of fruit is a…", ["specialist", "generalist", "producer", "decomposer"], "Specialists have narrow needs."),
+      T("Habitat loss is the main cause of species extinction worldwide.", true, "True.")] },
+
+{ area: "impacts", t: "tf", q: "Habitat loss and loss of biodiversity mean exactly the same thing.", a: false,
+  x: "False. Habitat loss is the destruction of the places where organisms live. Loss of biodiversity is the reduction in the variety of species (and genes) that results.",
+  b: [M("Biodiversity means…", ["the variety of living things in an area", "the number of trees in a forest", "the amount of rain in a year", "the size of a habitat"], "Bio = life, diversity = variety."),
+      M("When forest is cleared and many species disappear, food webs…", ["collapse", "get stronger", "stay the same", "grow larger"], "Losing species breaks the links in food webs.")] },
+
+{ area: "impacts", t: "order", q: "Put these stages in order to show how deforestation leads to flooding.",
+  items: ["Trees are removed from a hillside", "Roots no longer hold the soil", "Rain washes topsoil into the river", "The river becomes shallower (silting)", "The river overflows in heavy rain"],
+  x: "Trees removed → soil no longer held → topsoil washed into rivers → silting makes rivers shallower → rivers flood more easily.",
+  b: [M("What is silting?", ["Soil settling on the bed of a river", "Trees falling into a river", "Rain falling on bare soil", "Water evaporating from a river"], "Silt builds up and makes the river shallower."),
+      T("A shallower river can hold less water, so it floods more easily.", true, "True. Less capacity means it overflows sooner.")] },
+
+{ area: "impacts", t: "gap", q: "Complete the description of soil erosion and desertification.",
+  text: "Without trees, {0} no longer hold the soil in place, and rain washes the {1} away. The soil becomes dry and {2}. In extreme cases the land turns into {3}.",
+  gaps: [["roots", "leaves", "branches"], ["topsoil", "bedrock", "groundwater"], ["infertile", "fertile", "waterlogged"], ["desert", "forest", "swamp"]],
+  x: "Roots bind soil. Without them, rain removes the fertile topsoil, leaving dry, infertile land that can become desert.",
+  b: [M("Which part of a tree holds soil in place?", ["Roots", "Leaves", "Bark", "Flowers"], "Roots bind the soil together."),
+      T("Soil erosion can force farmers to clear even more forest.", true, "True. When soil is exhausted, farmers move on, creating a destructive cycle.")] },
+
+{ area: "impacts", t: "mcq", q: "Which TWO effects of deforestation increase the amount of carbon dioxide in the air?",
+  o: ["CO₂ is released when trees are burned, and fewer trees remain to absorb it", "Trees release extra oxygen, and soil erosion makes the air around them much warmer", "Rivers silt up, and the rainfall pattern changes", "Animals lose habitats, and species become extinct"],
+  w: { 1: "Releasing oxygen doesn't add CO₂, and soil erosion doesn't directly warm the air.", 2: "These are real impacts, but not ways of adding CO₂.", 3: "These are biodiversity impacts, not carbon impacts." },
+  x: "Burning or rotting trees releases stored carbon as CO₂, and with fewer trees, less CO₂ is absorbed by photosynthesis. Both strengthen the enhanced greenhouse effect.",
+  b: [M("Trees absorb carbon dioxide by…", ["photosynthesis", "transpiration", "erosion", "silting"], "Photosynthesis takes in CO₂."),
+      T("Forests store huge amounts of carbon.", true, "True. Carbon is stored in wood, roots and soil.")] },
+
+{ area: "impacts", t: "mcq", q: "Why can clearing a large forest reduce rainfall in the region?",
+  o: ["Less transpiration means less water vapour and fewer clouds", "Cleared land reflects all of the rain that falls back up into space", "Tree stumps absorb all the rain that falls", "Rain only falls where there are large rivers"],
+  w: { 1: "Land doesn't reflect rain. The link is the water vapour that trees release.", 2: "Stumps don't absorb rainfall. The issue is that transpiration stops.", 3: "Rain depends on clouds, which forests help to form." },
+  x: "Forests release huge amounts of water vapour by transpiration, which helps clouds form. Remove the trees and rainfall falls, dry seasons lengthen and droughts become more frequent.",
+  b: [M("Transpiration releases…", ["water vapour", "carbon dioxide", "soil", "oxygen only"], "Water evaporates from leaves as vapour."),
+      T("Without forests, droughts can become more frequent.", true, "True. Less transpiration means less rain.")] },
+
+{ area: "impacts", t: "tf", q: "Genetic depletion is permanent: once a species is extinct, its genes cannot be recovered.", a: true,
+  x: "True. Extinction is for ever, so any useful traits that species carried are lost.",
+  b: [M("Genes are the instructions that give organisms their…", ["traits (characteristics)", "habitats", "food webs", "climate"], "Genes control characteristics."),
+      T("An extinct species can grow back if the forest is replanted.", false, "False. Replanting trees can't bring an extinct species back.")] },
+
+{ area: "impacts", t: "mcq", q: "Why does genetic depletion matter to people, not just to wildlife?",
+  o: ["Lost genes could have given new medicines or better crops", "It makes timber from the forest much cheaper for people to buy", "It increases the amount of rainfall", "It creates more farmland for food"],
+  w: { 1: "Genetic depletion has nothing to do with timber prices.", 2: "Genetic depletion doesn't affect rainfall.", 3: "Losing genes doesn't create land." },
+  x: "Forest species carry unique genes. Some could be the source of new medicines or genes to breed disease-resistant crops. Once lost, they are gone for ever.",
+  b: [M("Many medicines have been developed from…", ["forest plants", "plastic", "desert sand", "rocks"], "Forest plants are a rich source of medicines."),
+      T("Losing genetic variation makes species less able to adapt to change.", true, "True. Variation is what allows adaptation.")] },
+
+{ area: "impacts", t: "match", q: "Match each impact to its type: environmental, social or economic.",
+  opts: ["Environmental", "Social", "Economic"],
+  items: [["Indigenous communities lose food and clean water.", "Social"], ["Short-term income from selling timber.", "Economic"], ["Food webs collapse as species disappear.", "Environmental"], ["Loss of cultural or spiritual sites.", "Social"], ["Less potential for tourism in future.", "Economic"]],
+  x: "Effects on people's lives and culture are social; effects on money and income are economic; effects on nature are environmental.",
+  b: [M("An impact on people's income and jobs is…", ["economic", "social", "environmental", "genetic"], "Economic = money."),
+      M("An impact on people's communities and culture is…", ["social", "economic", "environmental", "climatic"], "Social = people and communities.")] },
+
+{ area: "impacts", t: "tf", q: "Selling timber from cleared forest gives a country long-term income.", a: false,
+  x: "False. Timber gives short-term income, but the long-term resources (tourism, sustainable harvesting) are lost.",
+  b: [M("Once a forest is cleared, which income is lost for the future?", ["Ecotourism", "One-off timber sales", "A single harvest", "Today's wages"], "Ecotourism depends on the forest still being there."),
+      T("Deforestation can increase the risk of landslides and flooding for local people.", true, "True. Bare slopes are unstable and run-off increases.")] },
+
+/* ---------- SUSTAINABLE MANAGEMENT ---------- */
+{ area: "manage", t: "gap", q: "Complete the definition of sustainable management of forests.",
+  text: "Sustainable management of forests means balancing the needs of the {0}, {1} and {2} while conserving forests for {3}.",
+  gaps: [["environment", "economy", "government"], ["wildlife", "loggers", "tourists"], ["humans", "machines", "factories"], ["future generations", "next year", "the timber industry"]],
+  x: "Learn it word for word: the needs of the environment, wildlife and humans, while conserving forests for future generations.",
+  b: [M("'Sustainable' means meeting today's needs…", ["without harming the ability to meet future needs", "as quickly as possible", "only for people", "using all resources now"], "Sustainable = it can continue into the future."),
+      T("Sustainable forest management means people can never use the forest at all.", false, "False. People can use forests, as long as they are conserved for the future.")] },
+
+{ area: "manage", t: "mcq", q: "Which is an example of sustainable forest management?",
+  o: ["Felling some mature trees and replanting in their place", "Clearing the whole forest at once to make space for a plantation", "Burning a new area of forest every single year", "Building a dam that floods most of the forest"],
+  w: { 1: "Clear-felling removes the forest for good: not sustainable.", 2: "Repeated burning destroys more and more forest.", 3: "Flooding the forest destroys it." },
+  x: "Selective logging with replanting lets people use timber while the forest survives for the future.",
+  b: [M("Replanting trees after felling helps to…", ["keep the forest for the future", "remove the forest faster", "make soil erosion worse", "increase flooding"], "Replanting replaces what is taken."),
+      T("Protecting a forest as a national park can be part of sustainable management.", true, "True. Protection conserves it while allowing activities such as ecotourism.")] },
+
+{ area: "manage", t: "match", q: "Match each example to the reason for managing forests sustainably.",
+  opts: ["Climate regulation", "Flood control", "Genetic resource", "Medicine", "Ecotourism and education"],
+  items: [["Trees absorb CO₂ and store carbon in their wood.", "Climate regulation"], ["Forest slows rainwater reaching a town's river.", "Flood control"], ["Wild crop relatives are used to breed disease-resistant crops.", "Genetic resource"], ["A cancer drug was developed from a forest plant.", "Medicine"], ["Students visit Black River Gorges on a field trip.", "Ecotourism and education"]],
+  x: "Storing carbon → climate regulation · slowing water → flood control · wild genes → genetic resource · drug → medicine · field trip → ecotourism and education.",
+  b: [M("A forest that absorbs more CO₂ than it releases is a carbon…", ["sink", "source", "fuel", "pump"], "A sink takes CO₂ out of the air."),
+      M("Hiking and bird-watching in a forest are examples of…", ["ecotourism and recreation", "logging", "mining", "commercial farming"], "These bring income while keeping the forest.")] },
+
+{ area: "manage", t: "mcq", q: "Why is there more surface run-off on cleared land than in a forest?",
+  o: ["There are no leaves to intercept rain, so less soaks into the soil", "Cleared land always gets far more rain than a forest does", "Tree stumps pump water up out of the ground and onto the surface of the soil", "Forest soil is waterproof, so rain cannot soak into it"],
+  w: { 1: "Clearing doesn't increase rainfall; it changes what happens to the rain.", 2: "Stumps don't pump water.", 3: "Forest soil absorbs water well; that's why forests reduce run-off." },
+  x: "In a forest, leaves intercept rain and roots and leaf litter help water soak in. On bare land, rain hits the ground hard and flows over the surface.",
+  b: [M("Leaves catching rain before it reaches the ground is called…", ["interception", "transpiration", "run-off", "erosion"], "Interception slows rainfall down."),
+      T("Surface run-off is water flowing over the ground into rivers.", true, "True.")] },
+
+{ area: "manage", t: "mcq", q: "A forest is described as both a carbon SINK and a carbon STORE. What does this mean?",
+  o: ["It takes in CO₂ and keeps the carbon locked in wood and soil", "It releases CO₂ into the air and keeps oxygen locked away in its roots", "It burns easily and stores heat underground", "It absorbs rain and stores it in the leaves"],
+  w: { 1: "A sink takes CO₂ in, not out.", 2: "Sink and store refer to carbon, not to fire or heat.", 3: "That relates to the water cycle, not to carbon." },
+  x: "Sink: absorbs CO₂ by photosynthesis. Store: keeps that carbon locked away in wood, roots and soil for many years.",
+  b: [M("Trees take in carbon dioxide during…", ["photosynthesis", "respiration only", "decomposition", "combustion"], "Photosynthesis uses CO₂ to make glucose."),
+      T("Cutting down and burning a forest releases its stored carbon.", true, "True. The store becomes a source of CO₂.")] }
+];
+
+/* ===== Quiz engine: one question at a time, back-up questions after a wrong answer ===== */
+const KEY = "igcse-em-deforestation-quiz-v1";
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LET = "ABCD";
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const KIND = { mcq: "Multiple choice", tf: "True or false", gap: "Fill in the gaps", match: "Matching", order: "Put in order" };
+const MULTI = t => t === "gap" || t === "match" || t === "order";
+QUIZ.forEach(q => { if (q.t === "mcq" && q.a === undefined) q.a = 0; });
+
+let P = { i: 0, res: {}, name: "" };
+try { const raw = localStorage.getItem(KEY); if (raw) P = Object.assign(P, JSON.parse(raw)); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)); } catch (e) {} };
+
+/* balanced MCQ positions: each letter used evenly, never 3 times running */
+const bags = {}, hist = {};
+function deal(n) {
+  const bag = bags[n] || (bags[n] = []), h = hist[n] || (hist[n] = []);
+  const ok = t => !(h.length >= 2 && h[h.length - 1] === t && h[h.length - 2] === t);
+  let k = -1;
+  for (let tries = 0; tries < 3 && k < 0; tries++) { for (let j = bag.length - 1; j >= 0; j--) if (ok(bag[j])) { k = j; break; } if (k < 0) bag.unshift(...shuffle([...Array(n).keys()])); }
+  const t = k >= 0 ? bag.splice(k, 1)[0] : 0; h.push(t); return t;
+}
+const orderAt = (n, t) => { const rest = shuffle([...Array(n).keys()].slice(1)); rest.splice(t, 0, 0); return rest; };
+const order = n => orderAt(n, deal(n));
+
+let R = null;
+const nItems = q => q.t === "gap" ? q.gaps.length : q.items.length;
+function correctVal(q, k) { return q.t === "gap" ? 0 : q.t === "match" ? q.items[k][1] : k + 1; }
+
+function setProgress() {
+  const n = Object.keys(P.res).length;
+  $("#prog").style.width = (n / QUIZ.length * 100).toFixed(1) + "%";
+  $("#progtxt").textContent = P.i < QUIZ.length ? `Question ${P.i + 1} of ${QUIZ.length} · ${n} answered` : `All ${QUIZ.length} questions answered`;
+}
+
+function render() {
+  setProgress();
+  const nm = $("#name"); nm.value = P.name || "";
+  if (P.i >= QUIZ.length) return renderEnd();
+  const q = QUIZ[P.i];
+  R = { q, phase: "main", bi: 0, sel: [], locked: [], ord: null, view: null };
+  if (q.t === "mcq") R.ord = order(q.o.length);
+  if (q.t === "gap") R.view = q.gaps.map(g => shuffle(g.map((_, i) => i)));
+  if (q.t === "match") R.view = shuffle(q.opts);
+  if (q.t === "order") R.view = shuffle(q.items.map((_, i) => i));
+  draw();
+}
+
+function head() {
+  const q = R.q, A = AREAS[q.area];
+  let label = `Question ${P.i + 1} of ${QUIZ.length}`, cls = "";
+  if (R.phase === "back") { label = `Back-up question ${R.bi + 1} of ${q.b.length}`; cls = "backup"; }
+  if (R.phase === "retry") { label = `Second try · Question ${P.i + 1}`; cls = "retry"; }
+  const trail = R.phase === "main" ? "" : `<div class="trail"><b class="done">Question</b>${q.b.map((_, k) => `<i>→</i><b class="${R.phase === "back" && R.bi === k ? "on" : (R.phase === "retry" || R.bi > k ? "done" : "")}">Back-up ${k + 1}</b>`).join("")}<i>→</i><b class="${R.phase === "retry" ? "on" : ""}">Second try</b></div>`;
+  return `<div class="qhead"><span class="stage ${cls}">${label}</span><span class="areatag">${esc(A.name)}</span></div>${trail}`;
+}
+
+/* ----- main / retry question ----- */
+function draw() {
+  const q = R.q;
+  let body = "";
+  if (q.t === "mcq") body = optsHTML(q.o, R.ord);
+  else if (q.t === "tf") body = `<div class="opts tf">${[true, false].map(v => `<button type="button" class="opt" data-v="${v}"><span><b>${v ? "True" : "False"}</b></span><span class="mark"></span></button>`).join("")}</div>`;
+  else if (q.t === "gap") body = `<p class="gaptext">${esc(q.text).replace(/\{(\d+)\}/g, (_, k) => selHTML(+k, R.view[+k].map(oi => [oi, q.gaps[+k][oi]])))}</p>`;
+  else if (q.t === "match") body = `<table class="match"><tbody>${q.items.map(([p], k) => `<tr><td>${esc(p)}</td><td>${selHTML(k, R.view.map(o => [o, o]), "choose…")}</td></tr>`).join("")}</tbody></table>`;
+  else body = `<table class="match"><tbody>${R.view.map(k => `<tr><td>${esc(q.items[k])}</td><td>${selHTML(k, q.items.map((_, n) => [n + 1, "Step " + (n + 1)]), "step…")}</td></tr>`).join("")}</tbody></table>`;
+  $("#main").innerHTML = `<section class="card check" id="qcard">${head()}<p class="stem">${esc(q.q)}</p><p class="kind">${KIND[q.t]}${MULTI(q.t) ? ` · ${nItems(q)} parts, all must be correct` : ""}</p>${body}
+    <div class="log" id="log" aria-live="polite"></div><div class="actions" id="actions"></div></section>`;
+  if (q.t === "mcq") $("#main").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answerSingle(+b.dataset.oi)));
+  if (q.t === "tf") $("#main").querySelectorAll(".opt").forEach(b => b.addEventListener("click", () => answerSingle(b.dataset.v === "true")));
+  if (MULTI(q.t)) {
+    $("#main").querySelectorAll("select").forEach(s => s.addEventListener("change", () => { const k = +s.dataset.k; R.sel[k] = s.value === "" ? null : (q.t === "match" ? s.value : +s.value); updCheck(); }));
+    actions([{ label: "Check my answer", id: "checkbtn", go: answerMulti }], true); updCheck();
+  }
+}
+function optsHTML(o, ord) { return `<div class="opts" id="opts">${ord.map((oi, p) => `<button type="button" class="opt" data-oi="${oi}" id="opt-${p}"><span class="k">${LET[p]}</span><span>${esc(o[oi])}</span><span class="mark"></span></button>`).join("")}</div>`; }
+function selHTML(k, pairs, ph = "choose…") {
+  const locked = R.locked[k], v = R.sel[k];
+  return `<select data-k="${k}" aria-label="Part ${k + 1}" class="${locked ? "right" : ""}" ${locked ? "disabled" : ""}><option value="">${ph}</option>${pairs.map(([val, lab]) => `<option value="${val}" ${v !== undefined && v !== null && String(v) === String(val) ? "selected" : ""}>${esc(lab)}</option>`).join("")}</select>`;
+}
+function updCheck() { const b = $("#checkbtn"); if (!b) return; const n = nItems(R.q); let all = true; for (let k = 0; k < n; k++) if (R.sel[k] === undefined || R.sel[k] === null) all = false; b.disabled = !all; }
+
+function msg(kind, title, text) { const d = document.createElement("div"); d.className = "msg " + kind; d.innerHTML = `<h3>${esc(title)}</h3>${text ? `<p>${esc(text)}</p>` : ""}`; $("#log").appendChild(d); }
+function actions(list, keep) { const a = $("#actions"); a.innerHTML = ""; list.forEach((it, k) => { const b = document.createElement("button"); b.type = "button"; b.className = "btn" + (it.ghost ? " ghost" : ""); if (it.id) b.id = it.id; b.textContent = it.label; b.addEventListener("click", it.go); a.appendChild(b); if (k === 0 && !keep) setTimeout(() => { b.focus({ preventScroll: true }); b.scrollIntoView({ block: "nearest", behavior: reduceMotion ? "auto" : "smooth" }); }, 0); }); }
+
+function lockSingle(chosen, correct, reveal) {
+  $("#qcard").querySelectorAll(".opt").forEach(b => {
+    const v = b.dataset.oi !== undefined ? +b.dataset.oi : b.dataset.v === "true"; b.disabled = true;
+    if (v === chosen && chosen === correct) { b.classList.add("right"); b.querySelector(".mark").textContent = "Correct"; }
+    else if (v === chosen) { b.classList.add("wrong"); b.querySelector(".mark").textContent = "Your answer"; }
+    else if (v === correct && reveal) { b.classList.add("right"); b.querySelector(".mark").textContent = "Answer"; }
+    else b.classList.add("dim");
+  });
+}
+function answerSingle(v) {
+  const q = R.q, correct = q.t === "mcq" ? q.a : q.a, ok = v === correct;
+  if (ok) { lockSingle(v, correct, false); msg("good", R.phase === "main" ? "Correct" : "Got it on the second try", q.x); return finish(R.phase === "main" ? "first" : "help"); }
+  if (R.phase === "main") {
+    lockSingle(v, correct, false);
+    msg("bad", "Not quite", q.t === "mcq" ? (q.w && q.w[v]) || "That isn't the right answer." : "Think about this one again.");
+    return offerBackups();
+  }
+  lockSingle(v, correct, true);
+  msg("bad", "Not this time", ((q.t === "mcq" && q.w && q.w[v]) ? q.w[v] + " " : "") + q.x); finish("miss");
+}
+function answerMulti() {
+  const q = R.q, n = nItems(q); let right = 0;
+  const sels = [...$("#qcard").querySelectorAll("select")];
+  sels.forEach(s => { const k = +s.dataset.k, ok = String(R.sel[k]) === String(correctVal(q, k)); s.disabled = true; s.classList.remove("right", "wrong"); s.classList.add(ok ? "right" : "wrong"); if (ok) { right++; R.locked[k] = true; } });
+  $("#actions").innerHTML = "";
+  if (right === n) { msg("good", R.phase === "main" ? "All correct" : "All correct on the second try", q.x); return finish(R.phase === "main" ? "first" : "help"); }
+  if (R.phase === "main") { msg("bad", `${right} of ${n} correct`, "The parts in green are right. The red ones need another look."); return offerBackups(); }
+  // second try failed: reveal
+  sels.forEach(s => { const k = +s.dataset.k; if (!R.locked[k]) { const fix = document.createElement("span"); fix.className = "fix"; fix.textContent = "→ " + correctLabel(q, k); s.after(fix); } });
+  msg("bad", `Not this time: ${right} of ${n} correct`, "The correct answers are shown in green. " + q.x); finish("miss");
+}
+function correctLabel(q, k) { return q.t === "gap" ? q.gaps[k][0] : q.t === "match" ? q.items[k][1] : "Step " + (k + 1); }
+
+function offerBackups() {
+  msg("hint", "Let's check the basics", `Answer ${R.q.b.length} short back-up questions, then try this question again.`);
+  actions([{ label: "Start the back-up questions", go: () => { R.phase = "back"; R.bi = 0; drawBackup(); } }]);
+}
+
+/* ----- back-up questions ----- */
+function drawBackup() {
+  const b = R.q.b[R.bi];
+  let body;
+  if (b.t === "mcq") { R.bord = order(b.o.length); body = optsHTML(b.o, R.bord); }
+  else body = `<div class="opts tf">${[true, false].map(v => `<button type="button" class="opt" data-v="${v}"><span><b>${v ? "True" : "False"}</b></span><span class="mark"></span></button>`).join("")}</div>`;
+  $("#main").innerHTML = `<section class="card check" id="qcard">${head()}<p class="stem">${esc(b.q)}</p>${body}<div class="log" id="log" aria-live="polite"></div><div class="actions" id="actions"></div></section>`;
+  $("#qcard").querySelectorAll(".opt").forEach(el => el.addEventListener("click", () => {
+    const v = el.dataset.oi !== undefined ? +el.dataset.oi : el.dataset.v === "true", ok = v === b.a;
+    lockSingle(v, b.a, true); msg(ok ? "good" : "bad", ok ? "Correct" : "Not quite. The answer is shown in green", b.x);
+    const last = R.bi === R.q.b.length - 1;
+    actions([{ label: last ? "Try the question again" : "Next back-up question", go: () => {
+      if (!last) { R.bi++; return drawBackup(); }
+      R.phase = "retry";
+      const q = R.q;
+      if (q.t === "mcq") { const was = R.ord.indexOf(q.a), n = q.o.length; R.ord = orderAt(n, shuffle([...Array(n).keys()].filter(p => p !== was))[0]); }
+      if (MULTI(q.t)) { for (let k = 0; k < nItems(q); k++) if (!R.locked[k]) R.sel[k] = null; }
+      draw();
+      msg("hint", "Second try", MULTI(q.t) ? "Your correct parts are kept. Fix the others." : "Read the options carefully: they may be in a new order.");
+    } }]);
+  }));
+}
+
+function finish(result) {
+  P.res[P.i] = result; save(); setProgress();
+  actions([{ label: P.i === QUIZ.length - 1 ? "See my results" : "Next question", go: () => { P.i++; save(); render(); window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" }); } }]);
+}
+
+/* ----- results ----- */
+function renderEnd() {
+  const pts = r => r === "first" ? 1 : r === "help" ? 0.5 : 0;
+  const total = QUIZ.reduce((s, _, i) => s + pts(P.res[i]), 0), fmt = v => (v % 1 ? Math.floor(v) + "½" : String(v));
+  const c = { first: 0, help: 0, miss: 0 }; QUIZ.forEach((_, i) => { if (P.res[i]) c[P.res[i]]++; });
+  const rows = Object.keys(AREAS).map(k => { const idx = QUIZ.map((q, i) => q.area === k ? i : -1).filter(i => i >= 0); const g = idx.reduce((s, i) => s + pts(P.res[i]), 0), p = g / idx.length; return { k, g, n: idx.length, p, lvl: p >= .8 ? "secure" : p >= .5 ? "review" : "redo" }; });
+  const label = { secure: "Secure", review: "Review", redo: "Go over again" };
+  const revisit = QUIZ.map((q, i) => ({ q, i, r: P.res[i] })).filter(x => x.r !== "first");
+  const when = new Date().toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+  $("#main").innerHTML = `<section class="card" id="result"><div class="eyebrow">Your results</div>
+    <div class="big">${fmt(total)}<small> / ${QUIZ.length} (${Math.round(total / QUIZ.length * 100)}%)</small></div>
+    <p class="note" style="margin:0">${P.name ? `<b>${esc(P.name)}</b> · ` : ""}${when}</p>
+    <p style="margin:0">${c.first} right first time · ${c.help} right after the back-up questions · ${c.miss} to revisit</p>
+    <h3>Score for each area</h3>
+    <div class="areas">${rows.map(x => `<div class="arow ${x.lvl}"><b>${esc(AREAS[x.k].name)} <span class="note">${AREAS[x.k].lo}</span></b><div class="abar" aria-hidden="true"><i style="width:${Math.round(x.p * 100)}%"></i></div><div class="ascore">${fmt(x.g)}/${x.n}</div><span class="lvl ${x.lvl}">${label[x.lvl]}</span></div>`).join("")}</div>
+    ${revisit.length ? `<h3>Questions to look at again</h3><ol class="rev">${revisit.map(x => `<li>${esc(x.q.q)}<span>${esc(x.q.x)}</span></li>`).join("")}</ol>` : `<p class="msg good"><b>Every question right first time. Excellent.</b></p>`}
+    <p class="note" style="margin:0">A question right first time scores 1; right after the back-up questions scores ½. Take a screenshot of this box to send to your teacher.</p>
+    <div class="actions"><button type="button" class="btn ghost" id="restart">Start again</button><span class="note" id="confirm"></span></div></section>`;
+  let armed = false;
+  $("#restart").addEventListener("click", () => { if (!armed) { armed = true; $("#confirm").textContent = "This clears your answers. Click again to confirm."; return; } P = { i: 0, res: {}, name: P.name }; save(); render(); window.scrollTo({ top: 0 }); });
+}
+
+$("#name").addEventListener("input", e => { P.name = e.target.value.slice(0, 60); save(); });
+document.addEventListener("keydown", e => {
+  if (e.metaKey || e.ctrlKey || e.altKey || /input|select/i.test(e.target.tagName)) return;
+  const i = "ABCD".indexOf(e.key.toUpperCase()); const j = i >= 0 ? i : "1234".indexOf(e.key);
+  if (j >= 0 && e.key.length === 1) { const b = $("#opt-" + j); if (b && !b.disabled) { e.preventDefault(); b.click(); } }
+});
+render();
+
+</script>
+</body>
+</html>
